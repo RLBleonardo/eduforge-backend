@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: eduforge
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: eduforge
+      POSTGRES_USER: sa
+      POSTGRES_PASSWORD: admin
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

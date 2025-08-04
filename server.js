@@ -1,21 +1,21 @@
-// server.js
+// server.js (atualizado)
 const express = require('express');
-const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
+const sequelize = require('./config/database'); // Nova config
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
-  .then(() => console.log('MongoDB conectado'))
-  .catch(err => console.error('Erro ao conectar MongoDB:', err));
+// Sincronize models (cria tabelas automaticamente no primeiro run)
+sequelize.sync({ alter: true }) // Use 'force: true' só para dev inicial (apaga dados!)
+  .then(() => console.log('PostgreSQL conectado e sincronizado'))
+  .catch(err => console.error('Erro ao conectar Postgres:', err));
 
 app.get('/', (req, res) => res.send('Backend EduForge rodando!'));
 
-// Exemplo de endpoint para teste
-app.post('/api/test', (req, res) => res.json({ message: 'Teste bem-sucedido!' }));
+// Adicione routes aqui (ex.: app.use('/api/auth', require('./routes/auth')));
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`));
